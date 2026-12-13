@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Rodeo LLC</title>
+<meta name="claude:search" content="Website for a Flagstaff, Arizona independent insurance agency, Last Rodeo LLC, a local GEICO agent. Describes auto, motorcycle, RV, motorhome, classic car, home, mobile home, renters and umbrella coverage, lists the licensed states (AZ, CA, NV, TX), and has a quote request form and FAQ. Similar to a local insurance agent landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a trail-marker page. Slate-blue "Peaks" masthead band with a mountain
+   silhouette, saddle-gold used only for actions and key numbers, snow-white neutrals elsewhere. */
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #4f6070;
+  --line: #d6dee5;
+  --peak: #1e3a52;
+  --peak-ink: #f2f6f9;
+  --peak-muted: #b7c8d6;
+  --saddle: #d9a23d;
+  --saddle-ink: #231703;
+  --pine: #2f5d50;
+  --soft: #e4edf2;
+  --warn: #8a3b12;
+  --display: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a23; --surface: #16242f; --ink: #e8eff4; --muted: #9db0bf; --line: #2a3d4c;
+    --peak: #0b1620; --peak-ink: #eef4f8; --peak-muted: #a5b9c8; --saddle: #e5b04d; --saddle-ink: #231703;
+    --pine: #7fc0ad; --soft: #1b2e3b; --warn: #f0a37a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a23; --surface: #16242f; --ink: #e8eff4; --muted: #9db0bf; --line: #2a3d4c;
+  --peak: #0b1620; --peak-ink: #eef4f8; --peak-muted: #a5b9c8; --saddle: #e5b04d; --saddle-ink: #231703;
+  --pine: #7fc0ad; --soft: #1b2e3b; --warn: #f0a37a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); -webkit-text-size-adjust: 100%; }
+a { color: var(--pine); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--saddle); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.5vw, 3.8rem); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.wrap { width: 100%; max-width: 1100px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
+.eyebrow { font: 600 .78rem/1 var(--body); text-transform: uppercase; letter-spacing: .14em; color: var(--saddle); }
+.sec .eyebrow { color: var(--pine); }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--peak); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--peak); color: var(--peak-ink); border-bottom: 1px solid rgba(255,255,255,.1); }
+.bar { display: flex; align-items: center; gap: .75rem 1.5rem; padding-block: .65rem; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--peak-ink); line-height: 1.1; }
+.brand b { font: 700 1.3rem var(--display); }
+.brand span { font-size: .74rem; color: var(--peak-muted); letter-spacing: .04em; }
+.nav { display: flex; gap: .15rem; overflow-x: auto; flex: 1 1 300px; min-width: 0; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--peak-muted); text-decoration: none; padding: .45rem .7rem; border-radius: 999px; font-weight: 500; font-size: .92rem; white-space: nowrap; }
+.nav a:hover { color: var(--peak-ink); background: rgba(255,255,255,.09); }
+@media (min-width: 860px) { .nav { justify-content: flex-end; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: 600 1rem var(--body); padding: .8rem 1.3rem; border-radius: 10px; border: 1px solid transparent; background: var(--saddle); color: var(--saddle-ink); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.07); }
+.btn.alt { background: transparent; color: var(--peak-ink); border-color: rgba(255,255,255,.4); }
+.btn.line { background: transparent; color: var(--pine); border-color: var(--line); }
+
+/* hero */
+.hero { background: var(--peak); color: var(--peak-ink); }
+.hero .wrap { padding-block: 2.5rem 1rem; display: grid; gap: 1.25rem; }
+.hero h1 { margin-top: .9rem; max-width: 17ch; }
+.hero .lede { color: var(--peak-muted); font-size: 1.12rem; max-width: 38rem; }
+.cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
+.states { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.states span { font: 600 .8rem/1 var(--body); letter-spacing: .06em; border: 1px solid rgba(255,255,255,.3); padding: .4rem .6rem; border-radius: 6px; color: var(--peak-ink); }
+.ridge { display: block; width: 100%; height: auto; margin-top: 1rem; }
+.ridge .far { fill: #2a4c68; } .ridge .mid { fill: #35607f; } .ridge .near { fill: var(--bg); }
+:root[data-theme="dark"] .ridge .far, :root:not([data-theme="light"]) .ridge .far { fill: #16293a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ridge .far { fill: #2a4c68; } }
+
+.sec { padding-block: 3rem; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.head { margin-bottom: 1.5rem; max-width: 40rem; }
+.head h2 { margin-top: .6rem; }
+.head p { color: var(--muted); margin-top: .6rem; }
+
+.groups { display: grid; gap: 1.5rem; }
+@media (min-width: 860px) { .groups { grid-template-columns: 1fr 1fr; } }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
+.group h3 { margin-bottom: .25rem; }
+.group > p { color: var(--muted); font-size: .94rem; margin-bottom: .75rem; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; }
+.items li { display: grid; gap: .15rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.items b { font-weight: 600; }
+.items span { color: var(--muted); font-size: .92rem; }
+.tag { display: inline-block; font: 600 .68rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; background: var(--soft); color: var(--ink); padding: .28rem .45rem; border-radius: 4px; margin-left: .4rem; vertical-align: middle; }
+
+.cols { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.pt { border-top: 3px solid var(--saddle); padding-top: .9rem; }
+.pt h3 { margin-bottom: .4rem; }
+.pt p { color: var(--muted); }
+
+.local { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.local li { display: grid; gap: .2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+@media (min-width: 760px) { .local li { grid-template-columns: 14rem 1fr; gap: 1.5rem; } }
+.local b { font: 600 1.1rem var(--display); }
+.local p { color: var(--muted); }
+.fine { font-size: .88rem; color: var(--muted); margin-top: 1rem; }
+
+.steps { display: grid; gap: 1rem; counter-reset: s; padding: 0; list-style: none; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; }
+.steps li::before { content: counter(s); font: 700 1.6rem var(--display); color: var(--saddle); display: block; }
+.steps b { display: block; margin: .2rem 0; }
+.steps span { color: var(--muted); font-size: .94rem; }
+
+/* form */
+.quote { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .quote { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+form.q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; display: grid; gap: 1rem; }
+.fld { display: grid; gap: .35rem; min-width: 0; }
+.fld label, legend { font-weight: 600; font-size: .92rem; }
+input[type=text], input[type=email], input[type=tel], select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; }
+textarea { min-height: 5.5rem; resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.checks { display: grid; gap: .4rem .75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin-top: .5rem; }
+.checks label { display: flex; align-items: center; gap: .5rem; font-weight: 400; font-size: .95rem; }
+.checks input { width: 1.05rem; height: 1.05rem; accent-color: var(--pine); }
+.row2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.err { color: var(--warn); font-size: .9rem; min-height: 1.2em; }
+.result { background: var(--soft); border-radius: 10px; padding: 1rem; display: grid; gap: .6rem; }
+.result pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .88rem/1.5 var(--body); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
+.contact-card { background: var(--peak); color: var(--peak-ink); border-radius: 14px; padding: 1.5rem; display: grid; gap: .9rem; }
+.contact-card h3 { color: var(--peak-ink); }
+.contact-card p, .contact-card li { color: var(--peak-muted); }
+.contact-card a { color: var(--saddle); }
+.contact-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.contact-card b { color: var(--peak-ink); }
+.owner { border: 1px dashed var(--saddle); border-radius: 8px; padding: .6rem .8rem; font-size: .88rem; color: var(--peak-muted); }
+
+details.faq { border-top: 1px solid var(--line); padding: 1rem 0; }
+details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+details.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+details.faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--pine); }
+details.faq[open] summary::after { content: "–"; }
+details.faq p { margin-top: .6rem; color: var(--muted); max-width: 46rem; }
+
+footer { background: var(--peak); color: var(--peak-muted); padding-block: 2rem; font-size: .86rem; }
+footer .wrap { display: grid; gap: .8rem; }
+footer b { color: var(--peak-ink); }
+footer p { max-width: 60rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>Last Rodeo LLC</b><span>GEICO local agent · Flagstaff, AZ</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#coverage">Coverage</a>
+      <a href="#local">Why local</a>
+      <a href="#quote">Get a quote</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" id="phone-top" href="#quote" hidden></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Flagstaff, Arizona</span>
+    <h1>Insurance from a local agent who knows the mountain.</h1>
+    <p class="lede">Auto, motorcycle, RV, home, renters and more. One Flagstaff agency that writes for GEICO and for several other carriers, so you can compare real options and get a person to call when you need one.</p>
+    <div class="cta"><a class="btn" href="#quote">Request a quote</a><a class="btn alt" href="#coverage">See what we write</a></div>
+    <div class="states" aria-label="Licensed states"><span>AZ</span><span>CA</span><span>NV</span><span>TX</span><em style="align-self:center;font-style:normal;color:var(--peak-muted);font-size:.88rem;margin-left:.3rem">Licensed in these four states</em></div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="far" d="M0 150V92l110-28 80 20 120-52 90 30 90-62 80 48 100-34 70 36 110-26 90 34 100-24 160 56v76z"/>
+    <path class="mid" d="M0 150v-40l140-30 90 24 130-34 110 40 90-30 140 34 100-26 110 30 120-22 170 28v56z"/>
+    <path class="near" d="M0 150v-24l180-16 130 14 160-16 190 14 150-10 140 12 250-12v38z"/>
+  </svg>
+</section>
+
+<section class="sec" id="coverage">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What we write</span><h2>Coverage for the way you live and travel</h2>
+      <p>Vehicles through GEICO. Homes, renters and classic cars through our partner carriers. Umbrella policies to sit on top of both.</p></div>
+    <div class="groups">
+      <div class="group">
+        <h3>Vehicles</h3><p>For daily drivers, road trips and weekend rides.</p>
+        <ul class="items">
+          <li><b>Auto <span class="tag">GEICO</span></b><span>Cars, trucks and SUVs, for commuters, families and NAU students.</span></li>
+          <li><b>Motorcycle <span class="tag">GEICO</span></b><span>For riders heading to Oak Creek Canyon, the Peaks and beyond.</span></li>
+          <li><b>RV <span class="tag">GEICO</span></b><span>Travel trailers and fifth wheels that start their Grand Canyon trips here.</span></li>
+          <li><b>Motorhome <span class="tag">GEICO</span></b><span>Class A, B and C motorhomes for full-time and seasonal travel.</span></li>
+          <li><b>Classic car <span class="tag">Partner carriers</span></b><span>Collector and show cars, written for how they are actually used.</span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Home &amp; protection</h3><p>For owners, renters and anyone with something to protect.</p>
+        <ul class="items">
+          <li><b>Homeowners <span class="tag">Partner carriers</span></b><span>Houses and condos, with a look at wildfire and flood exposure around Flagstaff.</span></li>
+          <li><b>Mobile home <span class="tag">Partner carriers</span></b><span>Coverage built for manufactured and mobile homes.</span></li>
+          <li><b>Renters <span class="tag">Partner carriers</span></b><span>Low-cost protection for your belongings and liability.</span></li>
+          <li><b>Umbrella</b><span>Extra liability limits above your auto and home policies.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Partner carriers include Travelers, Foremost, Assurant and American Modern. Which carrier fits depends on the product, your state and underwriting.</p>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Why a local agent</span><h2>One call, more than one company</h2></div>
+    <div class="cols">
+      <div class="pt"><h3>Compare, don't guess</h3><p>We write for GEICO and for other carriers, so for home, renters and classic cars we can show you more than one option.</p></div>
+      <div class="pt"><h3>Review it together</h3><p>Bring your current policy. We'll go through coverage, limits and deductibles with you before you change anything.</p></div>
+      <div class="pt"><h3>Licensed in four states</h3><p>Moving, wintering in the desert or keeping a place in another state? We're licensed in Arizona, California, Nevada and Texas.</p></div>
+      <div class="pt"><h3>Someone who picks up</h3><p>When you have a question or a claim, you can talk to the agency instead of a general help line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="local">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Made for Northern Arizona</span><h2>What's different about insuring a car or home in Flagstaff</h2>
+      <p>Mountain weather and mountain roads change what coverage is worth having.</p></div>
+    <ul class="local">
+      <li><b>Snow, ice and winter roads</b><p>Flagstaff gets real winters. A collision or comprehensive deductible you can afford in January is worth thinking through before the first storm.</p></li>
+      <li><b>Elk and deer on the highways</b><p>Wildlife strikes are common on I-17, I-40 and US-89. Damage from hitting an animal is typically handled under comprehensive coverage, but policy terms vary, so ask us to check yours.</p></li>
+      <li><b>Hail and monsoon storms</b><p>Summer storms can bring hail and flash flooding. We'll look at how your vehicles and home are covered for weather.</p></li>
+      <li><b>Wildfire and post-fire flooding</b><p>Living near the forest brings both risks. Homeowners coverage differs by carrier, so it pays to compare.</p></li>
+      <li><b>Road trips and rigs</b><p>Flagstaff is a gateway to the Grand Canyon and Route 66. RVs, motorhomes and motorcycles need coverage that fits how and where you travel.</p></li>
+      <li><b>Students and renters</b><p>With NAU in town, a lot of people rent. A renters policy protects your laptop, bike and gear, and your liability, for a modest cost.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">How it works</span><h2>Getting a quote takes three steps</h2></div>
+    <ol class="steps">
+      <li><b>Tell us what you need</b><span>Send the form below, or call the office. It takes a few minutes.</span></li>
+      <li><b>We look at your options</b><span>We check what's available from our carriers for your situation and state.</span></li>
+      <li><b>You decide</b><span>We explain the choices. You pick the coverage, or keep what you have.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="quote">
+  <div class="wrap quote">
+    <div>
+      <div class="head" style="margin-bottom:0"><span class="eyebrow">Free quote</span><h2>Request a quote</h2>
+        <p>Tell us what you'd like to insure and how to reach you. We'll follow up during office hours. Please don't include Social Security numbers, payment details or health information.</p></div>
+      <div class="contact-card" id="contact" style="margin-top:1.5rem">
+        <h3>Last Rodeo LLC</h3>
+        <ul id="contact-list"></ul>
+        <p class="owner" id="owner-note" hidden>Owner: add your phone, email, address, hours and license numbers in the CONFIG block at the bottom of this file. Each one appears here once you fill it in.</p>
+      </div>
+    </div>
+    <form class="q" id="qform" novalidate>
+      <fieldset>
+        <legend>What would you like to insure?</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="what" value="Auto"> Auto</label>
+          <label><input type="checkbox" name="what" value="Motorcycle"> Motorcycle</label>
+          <label><input type="checkbox" name="what" value="RV"> RV</label>
+          <label><input type="checkbox" name="what" value="Motorhome"> Motorhome</label>
+          <label><input type="checkbox" name="what" value="Classic car"> Classic car</label>
+          <label><input type="checkbox" name="what" value="Homeowners"> Homeowners</label>
+          <label><input type="checkbox" name="what" value="Mobile home"> Mobile home</label>
+          <label><input type="checkbox" name="what" value="Renters"> Renters</label>
+          <label><input type="checkbox" name="what" value="Umbrella"> Umbrella</label>
+        </div>
+      </fieldset>
+      <div class="row2">
+        <div class="fld"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" required></div>
+        <div class="fld"><label for="f-state">State where the property or vehicle is kept</label>
+          <select id="f-state"><option value="AZ">Arizona</option><option value="CA">California</option><option value="NV">Nevada</option><option value="TX">Texas</option><option value="Other">Another state</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="fld"><label for="f-when">Best time to reach you</label>
+        <select id="f-when"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+      <div class="fld"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" placeholder="Current insurer, renewal date, number of vehicles, a move coming up..."></textarea></div>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn" type="submit">Send my request</button>
+      <div class="result" id="f-result" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="head"><span class="eyebrow">Questions</span><h2>Common questions</h2></div>
+    <details class="faq"><summary>Is Last Rodeo the same as GEICO?</summary><p>Last Rodeo LLC is a local insurance agency that writes GEICO policies and policies from other carriers. GEICO and our other carriers are separate companies, and each policy is issued by the carrier you choose.</p></details>
+    <details class="faq"><summary>Which states can you help in?</summary><p>We are licensed in Arizona, California, Nevada and Texas. We can only discuss and quote insurance in those states.</p></details>
+    <details class="faq"><summary>What can you insure?</summary><p>Auto, motorcycle, RV and motorhome through GEICO. Homeowners, mobile home, renters and classic car through partner carriers including Travelers, Foremost, Assurant and American Modern. We can also write umbrella policies.</p></details>
+    <details class="faq"><summary>Can I bundle my policies?</summary><p>Often there are discounts for having more than one policy, but they vary by carrier, product and state. We'll tell you what's available when we quote.</p></details>
+    <details class="faq"><summary>How much will I pay?</summary><p>It depends on your vehicles, home, driving and claims history, location, coverage limits and the carrier. We can't give a price before we've looked at your details.</p></details>
+    <details class="faq"><summary>Do I have to switch from my current insurer?</summary><p>No. You can ask for a quote or a policy review with no commitment, and keep what you have.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b id="ft-name">Last Rodeo LLC</b> · Flagstaff, Arizona · Licensed insurance agency in AZ, CA, NV and TX.</p>
+    <p id="ft-lic" hidden></p>
+    <p>GEICO, Travelers, Foremost, Assurant and American Modern are separate companies and trademarks of their respective owners. This site is not a policy, an offer of coverage or a guarantee of rates. Coverage, discounts and eligibility vary by carrier and state and are subject to underwriting and availability. Insurance is sold only in states where Last Rodeo LLC is licensed.</p>
+    <p>Don't send Social Security numbers, payment information or health information through this site.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIG: fill these in. Anything left empty is hidden from visitors. ===== */
+var CONFIG = {
+  phone: "(928) 227-9850",   // e.g. "(928) 555-0123"
+  email: "prescott@geico.com",   // e.g. "flagstaff@yourdomain.com"
+  address: "",          // street address of the office, if visitors can come in
+  hours: "",            // e.g. "Mon–Fri 9:00 AM–5:00 PM"
+  licenses: "",         // e.g. "Arizona agency license #____ · CA #____ · NV #____ · TX #____"
+  formEndpoint: ""      // optional: a form service URL (such as Formspree) that emails you each request
+};
+/* ======================================================================== */
+
+(function () {
+  'use strict';
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var digits = CONFIG.phone.replace(/\D/g, '');
+
+  /* contact details */
+  var li = [];
+  if (CONFIG.phone) li.push('<li><b>Call:</b> <a href="tel:+1' + digits.slice(-10) + '">' + esc(CONFIG.phone) + '</a></li>');
+  if (CONFIG.email) li.push('<li><b>Email:</b> ' + esc(CONFIG.email) + '</li>');
+  if (CONFIG.address) li.push('<li><b>Office:</b> ' + esc(CONFIG.address) + '</li>');
+  if (CONFIG.hours) li.push('<li><b>Hours:</b> ' + esc(CONFIG.hours) + '</li>');
+  li.push('<li><b>Serving:</b> Flagstaff and Northern Arizona</li>');
+  $('#contact-list').innerHTML = li.join('');
+  if (!CONFIG.phone && !CONFIG.email) $('#owner-note').hidden = false;
+  if (CONFIG.phone) { var t = $('#phone-top'); t.hidden = false; t.textContent = 'Call ' + CONFIG.phone; t.href = 'tel:+1' + digits.slice(-10); }
+  if (CONFIG.licenses) { var l = $('#ft-lic'); l.hidden = false; l.textContent = CONFIG.licenses; }
+
+  /* quote form */
+  var form = $('#qform');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#f-err'), out = $('#f-result');
+    var what = Array.prototype.map.call(form.querySelectorAll('input[name=what]:checked'), function (c) { return c.value; });
+    var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim(), email = $('#f-email').value.trim();
+    var state = $('#f-state').value;
+    err.textContent = ''; out.hidden = true;
+    if (!what.length) { err.textContent = 'Choose at least one thing to insure.'; return; }
+    if (!name) { err.textContent = 'Enter your name.'; $('#f-name').focus(); return; }
+    if (!phone && !email) { err.textContent = 'Enter a phone number or an email so we can reach you.'; $('#f-phone').focus(); return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'That email address does not look right.'; $('#f-email').focus(); return; }
+    if (state === 'Other') { err.textContent = 'We are licensed in Arizona, California, Nevada and Texas, so we cannot quote other states.'; return; }
+    var summary = ['Quote request for Last Rodeo LLC', 'Name: ' + name, 'Phone: ' + (phone || '-'), 'Email: ' + (email || '-'), 'State: ' + state,
+      'Insure: ' + what.join(', '), 'Best time: ' + $('#f-when').value, 'Notes: ' + ($('#f-notes').value.trim() || '-')].join('\n');
+
+    function showManual() {
+      var contact = CONFIG.phone ? 'Please call us at ' + esc(CONFIG.phone) + (CONFIG.email ? ' or email ' + esc(CONFIG.email) : '') + ' and we will take it from there.' : 'Online requests are not switched on yet. Please contact the office directly.';
+      out.innerHTML = '<strong>Your request has not been sent.</strong><p>' + contact + ' You can copy the details below to paste into a message.</p><pre id="f-pre">' + esc(summary) + '</pre><button type="button" class="btn line" id="f-copy">Copy details</button>';
+      out.hidden = false;
+      $('#f-copy').addEventListener('click', function () {
+        var b = this;
+        function ok() { b.textContent = 'Copied'; }
+        try { navigator.clipboard.writeText(summary).then(ok, function () { sel(); }); } catch (x) { sel(); }
+        function sel() { var r = document.createRange(); r.selectNodeContents($('#f-pre')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: copy it now'; }
+      });
+    }
+    if (!CONFIG.formEndpoint) { showManual(); return; }
+    fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, email: email, state: state, insure: what.join(', '), best_time: $('#f-when').value, notes: $('#f-notes').value.trim(), message: summary }) })
+      .then(function (r) { if (!r.ok) throw new Error('bad'); out.innerHTML = '<strong>Thank you, ' + esc(name) + '.</strong><p>We received your request and will follow up during office hours.</p>'; out.hidden = false; form.reset(); })
+      .catch(showManual);
+  });
+})();
+</script>
+</body>
+</html>
