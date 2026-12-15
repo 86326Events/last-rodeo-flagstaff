@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Last Rodeo LLC</title>
-<meta name="claude:search" content="Website for a Flagstaff, Arizona independent insurance agency, Last Rodeo LLC, a local GEICO agent. Describes auto, motorcycle, RV, motorhome, classic car, home, mobile home, renters and umbrella coverage, lists the licensed states (AZ, CA, NV, TX), and has a quote request form and FAQ. The page has an illustrated San Francisco Peaks night scene, cards for favorite Flagstaff activities and seasonal driving and insurance tips for Northern Arizona. It highlights that the office is open Saturdays 10 AM to 3 PM, with a weekly hours list and an open-now status. Similar to a local insurance agent landing page.">
+<meta name="claude:search" content="Website for a Flagstaff, Arizona independent insurance agency, Last Rodeo LLC, a local GEICO agent. Describes auto, motorcycle, RV, motorhome, classic car, home, mobile home, renters and umbrella coverage, lists the licensed states (AZ, CA, NV, TX), and has a quote request form and FAQ. The page has an illustrated San Francisco Peaks night scene, cards for favorite Flagstaff activities and seasonal driving and insurance tips for Northern Arizona. It shows a live Flagstaff weather forecast with alerts and driving tips, and highlights that the office is open Saturdays 10 AM to 3 PM, with a weekly hours list and an open-now status. Similar to a local insurance agent landing page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero .wrap { position: relative; }
 .hero .wrap { padding-block: 2.5rem clamp(10rem, 24vw, 16rem); display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; column-gap: 3rem; } }
+.hl { display: grid; gap: 1.25rem; min-width: 0; }
+.wx { background: rgba(8,26,40,.6); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 1.2rem 1.3rem; display: grid; gap: .8rem; min-width: 0; align-self: start; }
+.wx-date { font: 400 1.6rem/1.1 var(--display); }
+.wx-now { display: flex; gap: 1rem; align-items: center; }
+.wx-now b { font: 400 3rem/1 var(--display); color: var(--saddle); }
+.wx-now span { color: var(--peak-ink); font-weight: 600; }
+.wx-next { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.wx-next li { display: flex; gap: .75rem; align-items: baseline; border-top: 1px solid rgba(255,255,255,.15); padding-top: .45rem; font-size: .95rem; color: var(--peak-muted); }
+.wx-next li b { min-width: 3rem; font: 400 1.25rem var(--display); color: var(--peak-ink); }
+.wx-alert { background: #b4232a; color: #fff; border-radius: 10px; padding: .6rem .8rem; font-weight: 600; font-size: .95rem; }
+.wx-tip { background: var(--saddle); color: var(--saddle-ink); border-radius: 10px; padding: .6rem .8rem; font-size: .93rem; }
+.wx-tip a, .wx-alert a { color: inherit; }
+.wx-note { color: var(--peak-muted); font-size: .92rem; }
+.wx-src { color: var(--peak-muted); font-size: .85rem; }
 .hero h1 { margin-top: .5rem; max-width: 17ch; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .hero .lede { color: var(--peak-muted); font-size: 1.12rem; max-width: 38rem; }
 .open { display: inline-flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; width: fit-content; max-width: 100%; background: var(--saddle); color: var(--saddle-ink); padding: .55rem .9rem; border-radius: 8px; font-size: 1rem; }
@@ -237,6 +252,7 @@ footer p { max-width: 60rem; }
 <section class="hero">
   <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2033" stop-opacity="0"/><stop offset="1" stop-color="#f2a541" stop-opacity=".35"/></linearGradient><linearGradient id="mw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe3ff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M0 60 C300 140 700 40 1200 160 L1200 230 C700 110 300 210 0 130Z" fill="url(#mw)"/><g fill="#fff8e6"><circle cx="40" cy="30" r="1.5" opacity="0.9"/><circle cx="120" cy="80" r="1" opacity="0.7"/><circle cx="210" cy="40" r="1.4" opacity="0.8"/><circle cx="300" cy="110" r="1" opacity="0.6"/><circle cx="390" cy="25" r="1.6" opacity="0.9"/><circle cx="470" cy="70" r="1.1" opacity="0.7"/><circle cx="560" cy="30" r="1.3" opacity="0.8"/><circle cx="640" cy="95" r="1" opacity="0.6"/><circle cx="720" cy="50" r="1.5" opacity="0.8"/><circle cx="800" cy="20" r="1.2" opacity="0.9"/><circle cx="880" cy="85" r="1.4" opacity="0.7"/><circle cx="960" cy="40" r="1.1" opacity="0.8"/><circle cx="1040" cy="100" r="1.5" opacity="0.6"/><circle cx="1120" cy="35" r="1.2" opacity="0.9"/><circle cx="1180" cy="90" r="1" opacity="0.7"/><circle cx="250" cy="150" r="1" opacity="0.5"/><circle cx="700" cy="160" r="1.1" opacity="0.5"/><circle cx="1000" cy="170" r="1" opacity="0.5"/><circle cx="150" cy="190" r="1.2" opacity="0.5"/><circle cx="520" cy="180" r="1" opacity="0.5"/></g><rect x="0" y="300" width="1200" height="300" fill="url(#dusk)"/><g transform="translate(230 120)"><path d="M-300 420 L160 360 L300 300 L420 210 L470 228 L540 170 L600 200 L650 185 L760 260 L880 320 L1040 370 L1200 400 V600 H0Z" fill="#3e6a86"/><path d="M420 210 L470 228 L540 170 L600 200 L650 185 L700 222 L672 232 L640 216 L600 238 L560 210 L520 240 L480 236 L450 250 Z" fill="#f4f9ff"/><path d="M540 170 L560 210 L520 240 Z M650 185 L672 232 L640 216 Z" fill="#c9dcec"/></g><path d="M0 470 C200 430 360 455 520 440 S860 430 1000 452 S1150 445 1200 450 V600 H0Z" fill="#244a5f"/><g transform="translate(905 455)"><rect x="-22" y="-16" width="44" height="18" fill="#dfe8ef"/><path d="M-22 -16 A22 22 0 0 1 22 -16Z" fill="#f4f9ff"/><rect x="-3" y="-38" width="6" height="22" fill="#9fb4c4" transform="rotate(-30)"/></g><path d="M0 520 C220 495 420 515 620 500 S980 495 1200 510 V600 H0Z" fill="#173548"/><g fill="#1f4a3a"><path transform="translate(40 560) scale(1.2)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(95 575) scale(0.9)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(150 565) scale(1.1)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1050 560) scale(1.15)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1110 575) scale(0.95)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(1165 562) scale(1.2)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(330 580) scale(0.7)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(870 585) scale(0.75)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(260 590) scale(0.6)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/><path transform="translate(940 592) scale(0.6)" d="M0 -110 L14 -78 L7 -78 L22 -50 L12 -50 L28 -18 L4 -18 L4 0 L-4 0 L-4 -18 L-28 -18 L-12 -50 L-22 -50 L-7 -78 L-14 -78 Z"/></g><path d="M0 588 H1200 V600 H0Z" fill="#102838"/></svg>
   <div class="wrap">
+   <div class="hl">
     <span class="eyebrow">Flagstaff, Arizona · 7,000 feet up</span>
     <h1>Insurance from a local agent who knows the mountain.</h1>
     <p class="lede">Auto, motorcycle, RV, home, renters and more. One Flagstaff agency that writes for GEICO and for several other carriers, so you can compare real options and get a person to call when you need one.</p>
@@ -244,6 +260,13 @@ footer p { max-width: 60rem; }
     <p class="status" id="status"><i></i><span></span></p>
     <div class="cta"><a class="btn" href="#quote">Request a quote</a><a class="btn alt" href="#coverage">See what we write</a></div>
     <div class="states" aria-label="Licensed states"><span>AZ</span><span>CA</span><span>NV</span><span>TX</span><em style="align-self:center;font-style:normal;color:var(--peak-muted);font-size:.88rem;margin-left:.3rem">Licensed in these four states</em></div>
+   </div>
+   <aside class="wx" id="wx" aria-label="Flagstaff weather">
+    <span class="eyebrow">Flagstaff weather</span>
+    <div class="wx-date" id="wx-date"></div>
+    <div id="wx-body"><p class="wx-note">Loading the National Weather Service forecast…</p></div>
+    <a class="wx-src" href="https://forecast.weather.gov/MapClick.php?lat=35.1983&amp;lon=-111.6513" target="_blank" rel="noopener">Full forecast from the National Weather Service ↗</a>
+   </aside>
   </div>
 
 </section>
@@ -479,6 +502,41 @@ var CONFIG = {
       .then(function (j) { if (j && (j.success === false || j.success === 'false')) throw new Error('not sent'); out.innerHTML = '<strong>Thank you, ' + esc(name) + '.</strong><p>We received your request and will follow up during office hours.</p>'; out.hidden = false; form.reset(); })
       .catch(showManual);
   });
+})();
+
+
+/* ===== Live Flagstaff weather from the National Weather Service ===== */
+(function () {
+  'use strict';
+  var LAT = 35.1983, LON = -111.6513;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var body = document.getElementById('wx-body');
+  document.getElementById('wx-date').textContent = new Date().toLocaleDateString('en-US', { timeZone: 'America/Phoenix', weekday: 'long', month: 'long', day: 'numeric' });
+  function get(u) { return fetch(u, { headers: { Accept: 'application/geo+json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var alerts = get('https://api.weather.gov/alerts/active?point=' + LAT + ',' + LON).then(function (j) { return j.features || []; }).catch(function () { return []; });
+  get('https://api.weather.gov/points/' + LAT + ',' + LON)
+    .then(function (pt) { return get(pt.properties.forecast); })
+    .then(function (fc) {
+      var P = fc.properties.periods || [];
+      return alerts.then(function (al) {
+        if (!P.length) throw new Error('empty');
+        var now = P[0], next = P.slice(1, 4);
+        var text = P.slice(0, 4).map(function (p) { return p.shortForecast + ' ' + p.detailedForecast; }).join(' ').toLowerCase();
+        var tip = '';
+        if (/snow|ice|freezing|sleet|blizzard/.test(text)) tip = 'Snow or ice in the forecast. Check road conditions at <a href="https://az511.gov" target="_blank" rel="noopener">az511.gov</a> before you drive, and leave extra room for plows.';
+        else if (/thunder|flash flood|heavy rain/.test(text)) tip = 'Storms in the forecast. Never drive into a flooded road or wash.';
+        else if (/wind|gust|blowing dust/.test(text)) tip = 'Windy days are tough on RVs and trailers on I-40. Slow down and keep a firm grip.';
+        else if (now.temperature <= 32 || P.slice(0, 3).some(function (p) { return p.temperature <= 32; })) tip = 'Freezing temps tonight: watch for black ice on bridges and shady curves.';
+        body.innerHTML =
+          al.slice(0, 2).map(function (a) { return '<p class="wx-alert">⚠ ' + esc(a.properties.event) + (a.properties.ends ? ' until ' + esc(new Date(a.properties.ends).toLocaleString('en-US', { timeZone: 'America/Phoenix', weekday: 'short', hour: 'numeric' })) : '') + '</p>'; }).join('') +
+          '<div class="wx-now"><b>' + esc(now.temperature) + '°</b><span>' + esc(now.name) + '<br>' + esc(now.shortForecast) + '</span></div>' +
+          '<ul class="wx-next">' + next.map(function (p) { return '<li><b>' + esc(p.temperature) + '°</b>' + esc(p.name) + ': ' + esc(p.shortForecast) + '</li>'; }).join('') + '</ul>' +
+          (tip ? '<p class="wx-tip">' + tip + '</p>' : '');
+      });
+    })
+    .catch(function () {
+      body.innerHTML = '<p class="wx-note">The live forecast couldn’t load right now. Tap below for the latest from the National Weather Service, and check <a href="https://az511.gov" target="_blank" rel="noopener" style="color:inherit">az511.gov</a> for road conditions.</p>';
+    });
 })();
 
 /* ===== Weekend hours and open-now status (Arizona time, no daylight saving) ===== */
